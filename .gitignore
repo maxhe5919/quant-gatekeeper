@@ -1,0 +1,23 @@
+# Local ledger files and outputs
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+state/
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.idea/
+.vscode/

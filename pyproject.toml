@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-gatekeeper"
+version = "0.1.0"
+description = "Pre-registration ledger, overfitting tests, and lookahead checks that keep overfit trading strategies out of live capital."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Max He" }]
+requires-python = ">=3.11"
+keywords = [
+    "quantitative-finance",
+    "backtesting",
+    "overfitting",
+    "deflated-sharpe",
+    "cpcv",
+    "pbo",
+    "lookahead-bias",
+    "pre-registration",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "exchange_calendars>=4.5",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/maxhe5919/quant-gatekeeper"
+Repository = "https://github.com/maxhe5919/quant-gatekeeper"
+Issues = "https://github.com/maxhe5919/quant-gatekeeper/issues"
+
+[tool.setuptools.packages.find]
+include = ["quant_gatekeeper*"]
+
+[tool.setuptools.package-data]
+quant_gatekeeper = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "T20"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/*.py" = ["T201"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["scipy", "scipy.*", "exchange_calendars", "exchange_calendars.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
